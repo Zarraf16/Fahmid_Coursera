@@ -1,0 +1,110 @@
+/******************************************************************************
+ * Copyright (C) 2017 by Alex Fosdick - University of Colorado
+ *
+ * Redistribution, modification or use of this software in source or binary
+ * forms is permitted as long as the files maintain this copyright. Users are 
+ * permitted to modify this and use it to learn about the field of embedded
+ * software. Alex Fosdick and the University of Colorado are not liable for any
+ * misuse of this material. 
+ *
+ *****************************************************************************/
+/**
+ * @file stats.c 
+ * @brief Implementation file for your C-programming code
+ *
+ * writing eight functions in the stats.c implementation file: main(), print_statistics(), print_array(), find_median(),find_mean(), find_maximum(), find_minimum(), sort_array().
+ *
+ * @author Zarraf Alam Fahmid
+ * @date 08/13/2025
+ *
+ */
+
+
+
+#include <stdio.h>
+#include "stats.h"
+
+/* Size of the Data Set */
+#define SIZE (40)
+
+void main() {
+
+  unsigned char test[SIZE] = { 34, 201, 190, 154,   8, 194,   2,   6,
+                              114, 88,   45,  76, 123,  87,  25,  23,
+                              200, 122, 150, 90,   92,  87, 177, 244,
+                              201,   6,  12,  60,   8,   2,   5,  67,
+                                7,  87, 250, 230,  99,   3, 100,  90};
+
+  /* Other Variable Declarations Go Here */
+printf("Original array:\n");
+
+print_array(test, SIZE);
+
+print_statistics(test, SIZE);
+}
+  /* Statistics and Printing Functions Go Here */
+void print_statistics(unsigned char arr[], unsigned int length) {
+    printf("\nStatistics:\n");
+    printf("Minimum: %u\n", find_minimum(arr, length));
+    printf("Maximum: %u\n", find_maximum(arr, length));
+    printf("Mean: %u\n", find_mean(arr, length));
+    printf("Median: %u\n", find_median(arr, length));
+}
+
+void print_array(unsigned char arr[], unsigned int length) {
+    for (unsigned int i = 0; i < length; i++) {
+        printf("%u ", arr[i]);
+    }
+    printf("\n");
+}
+
+/* Add other Implementation File Code Here */
+unsigned char find_median(unsigned char arr[], unsigned int length) {
+    sort_array(arr, length); // Sort before finding median
+    if (length % 2 == 0) {
+        return (arr[length/2 - 1] + arr[length/2]) / 2;
+    } else {
+        return arr[length/2];
+    }
+}
+
+unsigned char find_mean(unsigned char arr[], unsigned int length) {
+    unsigned int sum = 0;
+    for (unsigned int i = 0; i < length; i++) {
+        sum += arr[i];
+    }
+    return (unsigned char)(sum / length);
+}
+
+unsigned char find_maximum(unsigned char arr[], unsigned int length){
+	unsigned char max = arr[0];
+	for(unsigned int i = 0; i<length; i++){
+	if(max<arr[i]){
+	max=arr[i];
+}
+}
+	return max;
+}
+
+unsigned char find_minimum(unsigned char arr[], unsigned int length){
+	unsigned char min = arr[0];
+	for(unsigned int i = 0; i<length; i++){
+	if(min>arr[i]){
+	min=arr[i];
+}
+}
+	return min;
+}
+
+void sort_array(unsigned char arr[], unsigned int length){
+	for(unsigned int i = 0; i<length-1; i++){
+		for(unsigned int j = i+1; j<length; j++){
+			if(arr[i]<arr[j]){
+				unsigned char temp = arr[i];
+				arr[i]=arr[j];
+				arr[j]=temp;
+}
+}
+}
+}
+
